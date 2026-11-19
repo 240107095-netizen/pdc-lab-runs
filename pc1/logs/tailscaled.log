@@ -320,3 +320,34 @@ netcheck: DetectCaptivePortal(found=false)
 control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
 magicsock: endpoints changed: 109.175.215.60:52417 (stun), 10.36.40.38:52417 (local)
 control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+monitor: RTM_DELROUTE: src=, dst=ff00::/8, gw=, outif=3, table=255
+monitor: RTM_NEWROUTE: src=10.49.0.62/0, dst=10.49.0.62/32, gw=, outif=3, table=255
+monitor: RTM_NEWROUTE: src=10.49.0.62/0, dst=10.49.3.255/32, gw=, outif=3, table=255
+monitor: RTM_NEWROUTE: src=10.49.0.62/0, dst=10.49.0.0/22, gw=, outif=3, table=254
+monitor: RTM_NEWROUTE: src=10.49.0.62/0, dst=, gw=10.49.0.254, outif=3, table=254
+LinkChange: major, rebinding: old: interfaces.State{defaultRoute=enp130s0 ifs={enp130s0:[10.36.40.38/24 llu6] tailscale0:[100.64.6.24/32 fd7a:115c:a1e0::1a31:619/128 llu6]} v4=true v6=false} new: interfaces.State{defaultRoute=enp130s0 ifs={enp130s0:[10.36.40.38/24 llu6] tailscale0:[100.64.6.24/32 fd7a:115c:a1e0::1a31:619/128 llu6] wlan0:[10.49.0.62/22 llu6]} v4=true v6=false} diff: ips wlan0: [fe80::2c8:68f5:9813:f4d4/64]->[10.49.0.62/22 fe80::2c8:68f5:9813:f4d4/64] rebind-reason=[ips-changed]
+dns: Set: {DefaultResolvers:[] Routes:{tail4c3984.ts.net.:[] ts.net.:[199.247.155.53 2620:111:8007::53]}+65arpa SearchDomains:[tail4c3984.ts.net.] Hosts:0}
+dns: Resolvercfg: {Routes:{ts.net.:[199.247.155.53 2620:111:8007::53]} Hosts:0 LocalDomains:[tail4c3984.ts.net.]+65arpa}
+dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[tail4c3984.ts.net.] MatchDomains:[tail4c3984.ts.net. ts.net.]+65arpa}
+wgengine: set DNS config again after major link change
+router: portUpdate(port=54280, network=udp6)
+Rebind; defIf="enp130s0", ips=[10.36.40.38/24 fe80::d134:2abf:1827:df04/64]
+magicsock: 1 active derp conns: derp-28=cr1h18m0s,wr2m0s
+router: portUpdate(port=52417, network=udp4)
+post-rebind ping of DERP region 28 okay
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 10.36.40.38:52417 (local), 10.49.0.62:52417 (local)
+open-conn-track: timeout opening (TCP 100.64.6.24:52356 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:52356 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:52356 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:52356 => 95.216.195.133:80); no associated peer node
+magicsock: new contact: peer=[YJJ8q] usec=5423144340 cached=false via=derp
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:33827 mtu=1360 tx=bb16912e9d33
+magicsock: new contact: peer=[YJJ8q] usec=5423152644 cached=false via=direct
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 92.47.198.154:52417 (stun), 94.131.236.205:52417 (stun), 92.47.198.158:52417 (stun), 92.47.149.211:52417 (stun), 109.175.215.60:52417 (stun), 10.36.40.38:52417 (local), 10.49.0.62:52417 (local)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:39946 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:39946 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:39946 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:39946 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:33827 mtu=1360 tx=8f80a8d10c80
