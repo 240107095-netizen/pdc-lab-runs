@@ -1,0 +1,101 @@
+{
+  "fingerprint": {
+    "schema_version": 2,
+    "execution_order": "serving-rounds-v1",
+    "machine": {
+      "machine_id": "lab-pc2-rtx4080",
+      "python": "/work/neo-venv/bin/python",
+      "vllm": "/work/neo-venv/bin/vllm",
+      "neo_dir": "/work/NEO",
+      "model": "/work/models/Llama-2-7b-hf",
+      "neo_library": "/work/NEO/pacpu/build/libpacpu-llama2_7b-tp1.so",
+      "neo_profile_dir": "/work/neo-profile/serving-llama2-v2",
+      "gpu_index": 1,
+      "port": 8000,
+      "swap_gb": 20,
+      "gpu_memory_utilization": 0.9,
+      "num_layers": 32,
+      "omp_threads": 8,
+      "omp_cpu_affinity": "0-14:2",
+      "startup_timeout_seconds": 1800,
+      "request_timeout_seconds": 1800,
+      "min_free_ram_gb": 8,
+      "neo_cpu_launch_ms": 0.17492017448482028
+    },
+    "experiment": {
+      "experiment_id": "serving-llama2-pc2-v2",
+      "seed": 42,
+      "output_tokens": 128,
+      "rounds": 2,
+      "systems": [
+        "neo_base",
+        "neo_tuned",
+        "neo",
+        "vllm"
+      ],
+      "memory_blocks": [
+        64,
+        96
+      ],
+      "memory_blocks_by_system": {
+        "neo": [
+          64
+        ],
+        "vllm": [
+          64,
+          96,
+          null
+        ]
+      },
+      "loads": [
+        1,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "languages": [
+        "eng_Latn",
+        "rus_Cyrl",
+        "kaz_Cyrl",
+        "zho_Hans",
+        "kaz_Cyrl@eng_len"
+      ],
+      "min_requests": 32,
+      "min_waves": 4,
+      "warmup_waves": 2,
+      "block_size": 16,
+      "max_model_len": 768,
+      "max_tokens_in_batch": 960,
+      "max_num_seqs": 256
+    },
+    "cases_sha256": "95ba78d68b750fc3b7cc0834344fe04a881d2a653a7ada85e870f0d7cedeb1d4",
+    "model_files_sha256": {
+      "model-00001-of-00002.safetensors": "4ec71fd53e99766de38f24753b30c9e8942630e9e576a1ba27b0ec531e87be41",
+      "model-00002-of-00002.safetensors": "41780b5dac322ac35598737e99208d90bdc632a1ba3389ebedbb46a1d8385a7f"
+    },
+    "model_config_sha256": "3c66a81e29ce617a74ff2e4055e7fb275b5c9457103864745693fbce59b368a2",
+    "neo_library_sha256": "f917e1cfe8bedeac874c111694893839d490038996af24d417243032acc95bd9",
+    "neo_profile_sha256": {
+      "linr.json": "a265d3c63f72e294334c7a0c8eba0502702efa0de453d450c27ee97cb02a8df2",
+      "pref.json": "8b73ce57c8943549cd2a8d1877a5dbb1d01602b717874f0ad84ea9cf76d40876",
+      "gdec.json": "9aa2afaebe6c4f2414359d9f593a3c877e452f8596c409f643e36e2ca8f04ebd",
+      "cdec.json": "4d42461341cc4b98ce3221a9b43590aba1dc2d2fd5a1b40aae872b39b7bd23bb",
+      "lnch.json": "a4a55afab6710fc896275e2ce57c396e6518c0e0a780183b29797c9d1d61e7b3"
+    },
+    "neo_commit": "80149c99f389744b47e6c84eede41a7bacdc0a1c",
+    "neo_dirty": "",
+    "vllm_version": "0.34.0"
+  },
+  "started_utc": "2026-11-19T09:08:35.459604+00:00",
+  "git": "8d9eb8461479774c51695c00246e7d9124b8ff0f",
+  "gpu_before": {
+    "command": [
+      "nvidia-smi"
+    ],
+    "returncode": 0,
+    "stdout": "Thu Nov 19 09:08:35 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4080        Off |   00000000:01:00.0  On |                  N/A |\n|  0%   51C    P8             22W /  320W |     244MiB /  16376MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA GeForce RTX 4080        Off |   00000000:06:00.0 Off |                  N/A |\n| 47%   61C    P8             21W /  320W |       2MiB /  16376MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            1718      G   /usr/bin/kwin_wayland                    26MiB |\n|    0   N/A  N/A            2070      G   /usr/bin/Xwayland                         4MiB |\n|    0   N/A  N/A            2119      G   /usr/bin/kded6                            3MiB |\n|    0   N/A  N/A            2120      G   /usr/bin/ksmserver                        3MiB |\n|    0   N/A  N/A            2137      G   /usr/bin/plasmashell                     72MiB |\n|    0   N/A  N/A            2162      G   /usr/bin/kaccess                          3MiB |\n|    0   N/A  N/A            2163      G   ...it-kde-authentication-agent-1          3MiB |\n|    0   N/A  N/A            2379      G   /usr/lib/xdg-desktop-portal-kde           3MiB |\n|    0   N/A  N/A           28576      G   /usr/bin/konsole                          3MiB |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  }
+}
