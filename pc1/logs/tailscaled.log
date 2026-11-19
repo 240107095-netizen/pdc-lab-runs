@@ -1,0 +1,271 @@
+TPM: successfully read all properties
+Program starting: v1.104.7-tfb3b9b296-g0651cc45e, Go 1.27.4: []string{"/work/tailscale/tailscaled", "--state=/work/tailscaled.state", "--socket=/run/tailscaled.sock"}
+LogID: 0475045b82930a9356e5a518f02766debd8b4c7e286dfce662d4a5b4ccd982dc
+logpolicy: using system state directory "/var/lib/tailscale"
+logpolicy.ConfigFromFile /var/lib/tailscale/tailscaled.log.conf: open /var/lib/tailscale/tailscaled.log.conf: no such file or directory
+logpolicy.Config.Validate for /var/lib/tailscale/tailscaled.log.conf: config is nil
+dns: [resolved-ping=yes rc=nm resolved=nss nm-resolved=yes nm-safe=no resolv-conf-mode=foreign ret=systemd-resolved]
+dns: using "systemd-resolved" mode
+creating dns cleanup: route ip+net: no such network interface
+router: enumerating tailscale0 addresses for cleanup failed: failed to look up link "tailscale0": Link not found
+wgengine.NewUserspaceEngine(tun "tailscale0") ...
+dns: [resolved-ping=yes rc=nm resolved=nss nm-resolved=yes nm-safe=no resolv-conf-mode=foreign ret=systemd-resolved]
+dns: using "systemd-resolved" mode
+dns: using *dns.resolvedManager
+link state: interfaces.State{defaultRoute=enp130s0 ifs={enp130s0:[10.36.40.38/24 llu6] wlan0:[10.224.99.159/24 llu6]} v4=true v6=false}
+router: portUpdate(port=54280, network=udp6)
+router: using firewall mode pref 
+magicsock: disco key = d:13d5ef6dea07e570
+Creating WireGuard device...
+Bringing WireGuard device up...
+Bringing router up...
+external route: up
+router: default choosing iptables
+router: netfilter running in iptables mode v6 = true, v6filter = true, v6nat = true
+router: portUpdate(port=52417, network=udp4)
+Clearing router settings...
+Starting network monitor...
+Engine created.
+pm: migrating "_daemon" profile to new format
+logpolicy: using system state directory "/var/lib/tailscale"
+linkChange: in state NoState; PAC or proxyConfig changed; updating routes
+monitor: gateway and self IP changed: gw=10.36.40.1 self=10.36.40.38
+got LocalBackend in 21ms
+Start
+ipnext: active extensions: captiveportal, acme, portlist, posture, clientupdate, conn25, connreject, favorites, relayserver, routecheck, serviceclientprefs, taildrop
+profile data directory: profile not found
+Backend: logs: be:0475045b82930a9356e5a518f02766debd8b4c7e286dfce662d4a5b4ccd982dc fe:
+Switching ipn state NoState -> NeedsLogin (WantRunning=false, nm=false)
+blockEngineUpdates(true)
+health(warnable=wantrunning-false): error: Tailscale is stopped.
+wgengine: Reconfig: configuring router
+wgengine: Reconfig: user dialer
+wgengine: Reconfig: configuring DNS
+dns: Set: {DefaultResolvers:[] Routes:{} SearchDomains:[] Hosts:0}
+dns: Resolvercfg: {Routes:{} Hosts:0 LocalDomains:[]}
+dns: OScfg: {}
+localapi: [POST] /localapi/v0/check-prefs
+localapi: [POST] /localapi/v0/start
+control: client.Shutdown ...
+control: mapRoutine: exiting
+control: authRoutine: exiting
+control: updateRoutine: exiting
+control: Client.Shutdown done.
+Start
+Start: updated prefs: Prefs{ra=false dns=true want=true routes=[] statefulFiltering=false nf=on host="lab-pc1" update=check Persist=nil}, reason: [opts.UpdatePrefs]
+generating new machine key
+machine key written to store
+profile data directory: profile not found
+Backend: logs: be:0475045b82930a9356e5a518f02766debd8b4c7e286dfce662d4a5b4ccd982dc fe:
+Switching ipn state NoState -> NeedsLogin (WantRunning=true, nm=false)
+blockEngineUpdates(true)
+health(warnable=warming-up): error: Tailscale is starting. Please wait.
+health(warnable=wantrunning-false): ok
+localapi: [POST] /localapi/v0/login-interactive
+StartLoginInteractiveAs("root"): url=false
+control: client.Login(2)
+control: LoginInteractive -> regen=true
+control: doLogin(regen=true, hasUrl=false)
+control: control server key from https://controlplane.tailscale.com: ts2021=[fSeS+], legacy=[nlFWp]
+control: Generating a new nodekey.
+control: RegisterReq: onode= node=[5lU/E] fup=false nks=false
+control: RegisterReq: got response; nodeKeyExpired=false, machineAuthorized=false; authURL=true
+control: AuthURL is https://login.tailscale.com/a/g5929e7a62ca76126
+control: doLogin(regen=false, hasUrl=true)
+control: RegisterReq: onode= node=[5lU/E] fup=true nks=false
+Received auth URL: https://login.tailsc...
+popBrowserAuthNow("root"): url=true, key-expired=false
+health(warnable=warming-up): ok
+health(warnable=not-in-map-poll): error: Unable to connect to the Tailscale coordination server to synchronize the state of your tailnet. Peer reachability might degrade over time.
+Received error: register request: http 410: auth path not found
+health(warnable=login-state): error: You are logged out. The last login error was: register request: http 410: auth path not found
+control: doLogin(regen=false, hasUrl=true)
+control: RegisterReq: onode= node=[5lU/E] fup=true nks=false
+control: RegisterReq: got response; nodeKeyExpired=false, machineAuthorized=true; authURL=false
+blockEngineUpdates(false)
+health(warnable=login-state): ok
+health(warnable=not-in-map-poll): ok
+health(warnable=dns-manager): error: systemd-resolved and NetworkManager are wired together incorrectly; MagicDNS will probably not work. For more info, see https://tailscale.com/s/resolved-nm
+control: netmap: got new dial plan from control
+taildrop: Taildrop disabled; no state directory
+taildrop: no Taildrop directory configured
+cannot fetch existing TKA state; no state directory for tailnet-lock
+magicsock: new contact: control-netmap usec=535353577 cached=false
+active login: saveclouder@gmail.com
+netmap: suggested exit node: no preferred DERP, try again later
+Switching ipn state NeedsLogin -> Starting (WantRunning=true, nm=true)
+magicsock: SetPrivateKey called (init)
+wgengine: Reconfig: configuring router
+router: enabling connmark-based rp_filter workaround
+wgengine: Reconfig: user dialer
+tsdial: bart table size: 2
+wgengine: Reconfig: configuring DNS
+dns: Set: {DefaultResolvers:[] Routes:{tail4c3984.ts.net.:[] ts.net.:[199.247.155.53 2620:111:8007::53]}+65arpa SearchDomains:[tail4c3984.ts.net.] Hosts:0}
+dns: Resolvercfg: {Routes:{ts.net.:[199.247.155.53 2620:111:8007::53]} Hosts:0 LocalDomains:[tail4c3984.ts.net.]+65arpa}
+dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[tail4c3984.ts.net.] MatchDomains:[tail4c3984.ts.net. ts.net.]+65arpa}
+peerapi: serving on http://100.64.6.24:60162
+peerapi: serving on http://[fd7a:115c:a1e0::1a31:619]:55795
+using tailnet default auto-update setting: true
+EditPrefs: MaskedPrefs{AutoUpdate={Apply=true}}
+taildrop: Taildrop disabled; no state directory
+taildrop: no Taildrop directory configured
+netcheck: DetectCaptivePortal(found=false)
+magicsock: home DERP changing from derp-0 [0ms] to derp-28 [69ms] (forced=false)
+magicsock: home is now derp-28 (hel)
+magicsock: adding connection to derp-28 for home-keep-alive
+magicsock: 1 active derp conns: derp-28=cr0s,wr0s
+derphttp.Client.Connect: connecting to derp-28 (hel)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 94.131.236.205:52417 (stun), 92.47.149.211:52417 (stun), 92.47.198.158:52417 (stun), 92.47.198.154:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+Switching ipn state Starting -> Running (WantRunning=true, nm=true)
+update netmap cache: profile local data storage unavailable
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: derp-28 connected; connGen=1
+open-conn-track: timeout opening (TCP 100.64.6.24:41118 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41116 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41132 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41146 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41162 => 95.216.195.133:80); no associated peer node
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node")
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node") (6 dropped)
+open-conn-track: timeout opening (TCP 100.64.6.24:41116 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41132 => 95.216.195.133:80); no associated peer node
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node")
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node") (9 dropped)
+open-conn-track: timeout opening (TCP 100.64.6.24:41202 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41146 => 95.216.195.133:80); no associated peer node
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node")
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node") (3 dropped)
+open-conn-track: timeout opening (TCP 100.64.6.24:55134 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:41202 => 95.216.195.133:80); no associated peer node
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node")
+cannot fetch existing TKA state; no state directory for tailnet-lock
+cannot fetch existing TKA state; no state directory for tailnet-lock
+wgengine: Reconfig: configuring router
+wgengine: Reconfig: user dialer
+tsdial: bart table size: 4
+wgengine: Reconfig: configuring DNS
+dns: Set: {DefaultResolvers:[] Routes:{tail4c3984.ts.net.:[] ts.net.:[199.247.155.53 2620:111:8007::53]}+65arpa SearchDomains:[tail4c3984.ts.net.] Hosts:0}
+dns: Resolvercfg: {Routes:{ts.net.:[199.247.155.53 2620:111:8007::53]} Hosts:0 LocalDomains:[tail4c3984.ts.net.]+65arpa}
+dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[tail4c3984.ts.net.] MatchDomains:[tail4c3984.ts.net. ts.net.]+65arpa}
+[RATELIMIT] format("open-conn-track: timeout opening %v; no associated peer node") (1 dropped)
+open-conn-track: timeout opening (TCP 100.64.6.24:55134 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:55134 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:35162 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:35162 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:35162 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:35162 => 95.216.195.133:80); no associated peer node
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 10.224.99.46:33827 mtu=1360 tx=8d44d722434a
+magicsock: new contact: peer=[YJJ8q] usec=650842695 cached=false via=direct
+magicsock: updated disco key for peer [YJJ8q] to d:671aced9394a0a56
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:33827 mtu=1360 tx=6ec69d859d60
+open-conn-track: timeout opening (TCP 100.64.6.24:43282 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43282 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43282 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43282 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 10.224.99.46:33827 mtu=1360 tx=160e48163aac
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=b435dc0c0019
+magicsock: new contact: peer=[YJJ8q] usec=766668505 cached=false via=direct
+open-conn-track: timeout opening (TCP 100.64.6.24:53334 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:53334 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:53334 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:53334 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=4991f124978e
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=f70e7a0dfaa7
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.149.211:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=3e22610c244b
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=645dff7c6fc1
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:59208 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:59208 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:59208 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:59208 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=a47a4eed61b7
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=45a854bc3667
+netcheck: DetectCaptivePortal(found=false)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.198.158:52417 (stun), 92.47.198.154:52417 (stun), 94.131.236.205:52417 (stun), 92.47.149.211:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:38494 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38494 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38494 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38494 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=2ca7de10d76c
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=558f9437da27
+netcheck: DetectCaptivePortal(found=false)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.149.211:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+open-conn-track: timeout opening (TCP 100.64.6.24:43834 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43834 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43834 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:43834 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=471633dae422
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=6c4c1fd71fce
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=8f4cee1a86ba
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.149.211:52417 (stun), 92.47.198.154:52417 (stun), 92.47.198.158:52417 (stun), 94.131.236.205:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:59186 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:59186 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:59186 => 95.216.195.133:80); no associated peer node
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:59186 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=a74c97020bdb
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=0b440730ad5f
+open-conn-track: timeout opening (TCP 100.64.6.24:40928 => 95.216.195.133:80); no associated peer node
+netcheck: DetectCaptivePortal(found=false)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:40928 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:40928 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:40928 => 95.216.195.133:80); no associated peer node
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=c8cab6175274
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=4a27419a66ce
+open-conn-track: timeout opening (TCP 100.64.6.24:51608 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=99f4a8505a4e
+netcheck: DetectCaptivePortal(found=false)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+open-conn-track: timeout opening (TCP 100.64.6.24:51608 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:51608 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:51608 => 95.216.195.133:80); no associated peer node
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.198.158:52417 (stun), 94.131.236.205:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=17d2e93e3e30
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=7fd4c2600daa
+open-conn-track: timeout opening (TCP 100.64.6.24:33196 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:33196 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:33196 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:33196 => 95.216.195.133:80); no associated peer node
+netcheck: DetectCaptivePortal(found=false)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.198.158:52417 (stun), 92.47.149.211:52417 (stun), 92.47.198.154:52417 (stun), 94.131.236.205:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=1ec1c0bca882
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=f7bc369c1c76
+open-conn-track: timeout opening (TCP 100.64.6.24:54932 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:54932 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:54932 => 95.216.195.133:80); no associated peer node
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=bca05dba3c27
+open-conn-track: timeout opening (TCP 100.64.6.24:54932 => 95.216.195.133:80); no associated peer node
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.149.211:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+magicsock: disco: node [YJJ8q] d:671aced9394a0a56 now using 94.131.228.205:27522 mtu=1360 tx=f1d428934d74
+open-conn-track: timeout opening (TCP 100.64.6.24:38404 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38404 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38404 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:38404 => 95.216.195.133:80); no associated peer node
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+open-conn-track: timeout opening (TCP 100.64.6.24:51322 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:51322 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:51322 => 95.216.195.133:80); no associated peer node
+open-conn-track: timeout opening (TCP 100.64.6.24:51322 => 95.216.195.133:80); no associated peer node
+netcheck: DetectCaptivePortal(found=false)
+magicsock: endpoints changed: 109.175.215.60:52417 (stun), 92.47.149.211:52417 (stun), 94.131.236.205:52417 (stun), 92.47.198.154:52417 (stun), 92.47.198.158:52417 (stun), 10.36.40.38:52417 (local), 10.224.99.159:52417 (local)
+control: NetInfo: NetInfo{varies=true ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
+control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#28 portmap= link="" firewallmode="ipt-default"}
