@@ -1,4 +1,4 @@
-["/work/neo-venv/bin/python", "-m", "swiftllm.server.api_server", "--host", "127.0.0.1", "--port", "8000", "--model-path", "/work/models/Llama-2-7b-hf", "--block-size", "16", "--max-blocks-per-seq", "60", "--max-seqs-in-block-table", "256", "--max-batch-size", "256", "--max-tokens-in-batch", "960", "--tensor-parallel-degree", "1", "--swap-space", "20", "--gpu-mem-utilization", "0.9", "--library-path", "/work/NEO/pacpu/build/libpacpu-llama2_7b-tp1.so", "--profile-result-path", "/work/neo-profile/serving-llama2-v2/", "--num-gpu-blocks-override", "64", "--always-use-gpu"]
+["/work/neo-venv/bin/python", "-m", "swiftllm.server.api_server", "--host", "127.0.0.1", "--port", "8000", "--model-path", "/work/models/Llama-2-7b-hf", "--block-size", "16", "--max-blocks-per-seq", "60", "--max-seqs-in-block-table", "256", "--max-batch-size", "256", "--max-tokens-in-batch", "960", "--tensor-parallel-degree", "1", "--swap-space", "20", "--gpu-mem-utilization", "0.9", "--library-path", "/work/NEO/pacpu/build/libpacpu-llama2_7b-tp1.so", "--profile-result-path", "/work/neo-profile/serving-llama2-v3/", "--num-gpu-blocks-override", "64", "--always-use-gpu"]
 INFO:swiftllm.server.engine:Initializing model...
 /work/NEO/swiftllm/worker/weight.py:249: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:356.)
   tensor = whole[slices]
@@ -12,76 +12,78 @@ INFO:swiftllm.server.engine:Initializing performance table...
 CPU launch time used by the scheduler: 0.8000 ms (set)
 INFO:swiftllm.server.engine:Initializing scheduler...
 INFO:swiftllm.server.engine:Initializing tokenization engine...
-2026-11-19 08:36:40,536	WARNING authentication_token_setup.py:85 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
-2026-11-19 08:36:42,839	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+2026-11-19 09:28:15,139	WARNING authentication_token_setup.py:85 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-11-19 09:28:17,271	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
 INFO:swiftllm.server.engine:Engine initialized
-INFO:     Started server process [14247]
+INFO:     Started server process [47309]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:36954 - "GET /stats HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36968 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36986 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36978 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37000 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37016 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37032 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37040 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37052 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37060 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37074 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 7, Prefs: 3, Gdecs: 0, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 3, 0, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37090 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37066 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37100 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37114 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37116 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37120 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37130 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37136 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37142 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37146 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37152 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37162 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37168 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37184 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37194 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37204 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37210 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37226 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37234 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37238 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37250 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37260 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53488 - "GET /stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53510 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 2, Gdecs: 0, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 0, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:53516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53536 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53540 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53544 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53558 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53570 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53586 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53596 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53610 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53626 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53640 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53668 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53670 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53682 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53686 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53702 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53712 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53724 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53728 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53742 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53748 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53752 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 27, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 25, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 24, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.scheduler:Waiting: 26, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 24, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 23, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 22, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 21, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 20, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.scheduler:Waiting: 19, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 17, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 16, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 18, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 16, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 15, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 14, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 13, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 12, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 10, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.scheduler:Waiting: 12, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 11, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 10, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 9, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 8, Prefs: 1, Gdecs: 2, Cdecs: 0
@@ -102,120 +104,128 @@ INFO:swiftllm.server.scheduler:Waiting: 1, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37270 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37276 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37274 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37282 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37292 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37310 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 3, Prefs: 3, Gdecs: 0, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 3, 0, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37296 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37320 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37326 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37328 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37338 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37350 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37358 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37374 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37376 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37392 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37402 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37412 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37418 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37420 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37436 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37444 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37458 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37470 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37474 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37484 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37494 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37510 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37498 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37524 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37526 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37542 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37544 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37556 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38440 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 1, Gdecs: 0, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 0, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38458 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38478 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38484 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38490 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38456 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38500 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38536 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38552 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38562 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38576 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38590 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38608 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38610 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38622 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38626 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38638 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38666 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38678 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38682 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38686 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38698 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38714 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38720 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38724 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38748 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37578 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37588 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37596 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37612 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38760 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:37620 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37634 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:37650 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 2, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38770 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38782 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38792 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38806 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38816 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:38834 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38844 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46240 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35644 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46258 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:46268 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35650 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35654 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46276 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35662 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46294 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:46302 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35674 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35676 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35690 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46318 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35700 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46324 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35704 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46336 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35716 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46350 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35724 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46358 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46364 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48750 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48764 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35728 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35730 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48774 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35746 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48788 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35754 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48794 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48808 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35760 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40166 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
@@ -272,307 +282,305 @@ INFO:swiftllm.server.scheduler:Waiting: 1, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48962 - "GET /stats HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48964 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48966 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 2, Gdecs: 0, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 0, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:48978 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48980 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48994 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49008 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49022 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49026 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49038 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49052 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49060 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49064 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49068 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49084 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49086 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49098 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49106 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49120 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49134 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49144 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49156 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49172 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49186 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49194 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49208 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49210 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49226 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49232 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49238 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49250 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49262 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49272 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49278 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46852 - "GET /stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46866 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 1, Gdecs: 0, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 0, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:46860 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46878 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46888 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46896 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46898 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46906 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46910 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46926 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46932 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46952 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46974 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46962 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46940 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46982 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46994 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47006 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47004 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47020 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47032 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47046 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47068 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47080 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47098 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47112 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47128 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47158 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47170 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49296 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49308 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58008 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58022 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49314 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49330 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58032 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58046 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58058 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58066 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58080 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58086 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58096 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58106 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58122 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58138 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58148 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58184 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:58200 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:     127.0.0.1:49362 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49372 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49374 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49384 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49394 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:49404 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53112 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53114 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49364 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49380 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53118 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49390 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53128 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53130 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49402 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53142 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49418 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49426 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53156 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49436 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53172 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53188 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53196 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53212 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53214 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49450 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49460 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53224 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49462 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53234 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53240 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49464 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:53250 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40432 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49468 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40442 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40446 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40456 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40458 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40468 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40482 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40486 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40500 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40516 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40530 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40546 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40550 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40562 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40564 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49476 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:40572 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:32858 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49488 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60892 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32872 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60904 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32880 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60910 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60918 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60922 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60924 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60928 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60940 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60946 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60954 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60966 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:60972 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32896 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:32898 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60980 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60982 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32904 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60992 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32906 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32910 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32918 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:32934 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32948 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32956 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32970 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
-INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32972 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32776 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32976 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:32988 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32790 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55082 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55096 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55106 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55120 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55122 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55128 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55136 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55152 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55162 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55168 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
+INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
+INFO:     127.0.0.1:55172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55178 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 27, Prefs: 2, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:32994 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:32996 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55188 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55200 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39820 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:39836 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55216 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39844 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55236 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39848 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55246 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39854 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45384 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39864 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45388 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39874 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:39882 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45390 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45406 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39894 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45414 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39910 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:39918 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45424 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39924 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:39934 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45432 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45446 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39942 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45448 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39948 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:39964 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45458 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45462 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39976 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45468 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:39980 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45478 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36120 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45492 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36136 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45504 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45510 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36162 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45120 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36168 - "POST /v1/completions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36182 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45124 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45138 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36186 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45152 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45154 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36204 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45164 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36208 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45178 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36210 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45194 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36212 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45208 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:36214 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45218 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:swiftllm.server.scheduler:Waiting: 29, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 28, Prefs: 1, Gdecs: 2, Cdecs: 0
@@ -625,11 +633,11 @@ INFO:swiftllm.server.scheduler:Waiting: 1, Prefs: 2, Gdecs: 1, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 2, 1, 0)], swap out: 0, swap in: 0
 INFO:swiftllm.server.scheduler:Waiting: 0, Prefs: 1, Gdecs: 2, Cdecs: 0
 INFO:swiftllm.server.engine:Forwarding batches with sizes [(0, 1, 2, 0)], swap out: 0, swap in: 0
-INFO:     127.0.0.1:46488 - "GET /stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41234 - "GET /stats HTTP/1.1" 200 OK
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [14247]
+INFO:     Finished server process [47309]
 Traceback (most recent call last):
   File "/work/.uvpy/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
     return runner.run(main)
